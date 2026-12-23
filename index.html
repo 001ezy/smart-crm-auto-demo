@@ -28,6 +28,7 @@ footer{margin-top:25px;color:var(--sub);font-size:11px;display:flex;justify-cont
 @media(max-width:850px){.filter-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:10px;min-height:44px;font-size:13px;text-align:left;padding:8px 12px}.filter-toggle::after{content:"+";font-size:18px;color:var(--accent)}.filter-toggle[aria-expanded=true]::after{content:"−"}#controls:not(.filters-open){display:none}.stat strong{font-size:21px}.client-row>div:nth-child(4){grid-column:1/2}.client-row>div:last-child{display:block;justify-self:end;align-self:center}.kanban{min-width:1320px;grid-template-columns:repeat(6,minmax(216px,1fr))}}
 
 #pageTitle:focus{outline:none}
+.fin-subhead{margin-top:1.5rem}.fin-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.fin-actions h2{margin:0}.fin-actions small{flex-basis:100%}.split .detail-row strong{max-width:56%;text-align:right;overflow-wrap:anywhere}.split .panel{min-width:0}
 </style></head><body><a class="skip" href="#content">К содержанию</a><div class="ambient" aria-hidden="true"></div>
 <aside class="rail glass" id="rail">
  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M9 26l8-11h10l8 11M11 26h22M19 18l-4 8m14-8 4 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 29h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><strong>SMART CRM</strong><small>A U T O · 312</small></div></div>
@@ -38,7 +39,7 @@ footer{margin-top:25px;color:var(--sub);font-size:11px;display:flex;justify-cont
  <button data-page="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="8" r="3.2"/><path d="M3 20v-2a7 7 0 0 1 14 0v2M17 6a3 3 0 0 1 0 6m2 3c2 .5 3 2 3 5"/></svg><span>Клиенты</span></button>
  <button data-page="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l2-6h14l2 6M4 10v10h16V10M3 10h18M9 20v-6h6v6"/><path d="M8 4l-1 6m9-6 1 6"/></svg><span>Магазин</span></button>
  </nav>
- <div class="rail-bottom"><span class="status-dot"></span><div><strong>ДЕМО · BISHKEK</strong><small>Учебный контур / v3.0</small></div></div>
+ <div class="rail-bottom"><span class="status-dot"></span><div><strong>ДЕМО · BISHKEK</strong><small>Учебный контур / v3.1</small></div></div>
 </aside>
 <main><header class="topbar"><div class="location"><span class="live-mark"></span><strong>Бишкек</strong><small>Продажи автомобилей</small></div><label class="global-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Клиент, VIN, марка…" aria-label="Поиск по CRM"><kbd>↵</kbd></label><div class="top-actions"><button id="theme" class="icon-btn" aria-label="Переключить тему" title="Переключить тему"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 2a10 10 0 1 0 11 11A8 8 0 0 1 11 2z"/></svg></button><button id="newDeal" class="primary">+ Заявка</button></div></header>
 <section class="heading"><div><div class="eyebrow">SMART CRM AUTO / SALES WORKSPACE</div><h1 id="pageTitle" tabindex="-1">Дашбоорд</h1><p id="pageSubtitle"></p></div><div id="modeStatus" class="status-chip" role="status"></div></section>
@@ -270,9 +271,119 @@ function metrics(state,p,filters={}){
 }
 return {AS_OF,FIRST,RATE,STAGES,OWNERS,STATUS,stageNames,active,currentStage,stageAt,stageDate,availableAt,carOf,vehicleTitle,nameOf,contactNumber,convertMinor,plus,dayDiff,seed,selected,metrics,apply,DomainError,totalMinor};
 })();
+</script><script>/* Management accounting, synthetic KGS minor units. Not a statutory report. */
+globalThis.FinanceModel=(()=>{
+const C=globalThis.CrmAuto;
+const categories={
+'admin.payroll':'Административные · зарплата','admin.rent':'Административные · аренда','admin.utilities':'Административные · коммунальные','admin.accounting':'Административные · бухгалтерия','admin.it':'Административные · IT','admin.office':'Административные · офис','selling':'Коммерческие расходы','marketing':'Маркетинг','finance.expense':'Финансовые расходы','finance.income':'Финансовые доходы','other.expense':'Прочие расходы','other.income':'Прочие доходы','tax':'Налоги'
+};
+const sum=(rows,fn=x=>x.minor)=>rows.reduce((a,x)=>a+fn(x),0),inRange=(d,p)=>d>=p.start&&d<=p.end;
+const isIncome=k=>k.endsWith('.income');
+const minor=x=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0||x>1e9||Math.abs(x*100-Math.round(x*100))>1e-5)throw new C.DomainError('Некорректная сумма.');return Math.round(x*100)};
+const date=(x,cap=C.AS_OF)=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x)||x<C.FIRST||x>cap||!Number.isFinite(Date.parse(x))||new Date(x).toISOString().slice(0,10)!==x)throw new C.DomainError('Некорректная дата.');return x};
+function migrate(s){
+ if(s.finance?.version===1)return s;
+ s=structuredClone(s);
+ const f={version:1,opening:420000000,purchases:[],accruals:[],payments:[],writeDowns:[],cash:[],due:{}};
+ const base=C.seed();
+ for(const [i,v] of base.vehicles.entries()){
+  if(!s.vehicles.some(x=>x.id===v.id&&x.vin===v.vin))continue;
+  const total=C.convertMinor(v.costUsdMinor,'USD'),a=Math.round(total*.8),b=Math.round(total*.08),c=Math.round(total*.09);
+  const acquired=i===0?'2026-11-10':i%2===0?'2026-11-18':'2026-11-25';
+  const id='DEMO-PUR-'+v.id;
+  f.purchases.push({id,vehicleId:v.id,date:acquired,due:'2026-12-29',purchase:a,logistics:b,customs:c,prep:total-a-b-c});
+  f.payments.push({id:'DEMO-PAY-'+v.id,ref:id,date:acquired,minor:total-(i===6?50000000:0)});
+ }
+ for(const month of ['11','12']){
+  Object.keys(categories).forEach((category,i)=>{
+   const amount=[120000,65000,12000,15000,8500,4000,20000,40000,18000,2000,3500,1500,10000][i];
+   const id='DEMO-OP-'+month+'-'+i,day='2026-'+month+'-15';
+   f.accruals.push({id,category,date:day,due:'2026-'+month+'-'+(month==='12'?'29':'24'),minor:amount*100});
+   if(month==='11'||i%3!==0)f.payments.push({id:'DEMO-OP-PAY-'+month+'-'+i,ref:id,date:'2026-'+month+'-20',minor:amount*100});
+  });
+ }
+ for(const t of s.transactions.filter(x=>x.kind==='sale')){
+  f.due[t.document]=C.plus(t.date,7);
+  if(base.transactions.some(x=>x.document===t.document)&&t.expenseKgsMinor)f.payments.push({id:'DEMO-SELL-PAY-'+t.document,ref:t.document+'-sell',date:t.date,minor:t.expenseKgsMinor});
+ }
+ f.writeDowns.push({id:'DEMO-WD-V0004',vehicleId:'V0004',date:'2026-12-15',minor:2500000});
+ f.cash.push({id:'DEMO-CAPITAL',date:'2026-11-01',kind:'financing.in',minor:1500000000},{id:'DEMO-LOAN',date:'2026-12-10',kind:'financing.in',minor:25000000},{id:'DEMO-DIVIDEND',date:'2026-12-21',kind:'financing.out',minor:3000000},{id:'DEMO-IT-ASSET',date:'2026-12-06',kind:'investing.out',minor:5000000});
+ s.finance=f;return s;
+}
+const seed=()=>migrate(C.seed());
+const totalCost=p=>p.purchase+p.logistics+p.customs+p.prep;
+function obligations(s){
+ const f=s.finance;
+ return [...f.purchases.map(x=>({...x,minor:totalCost(x),category:'inventory',income:false})),...f.accruals.map(x=>({...x,income:isIncome(x.category)})),...s.transactions.filter(t=>t.kind==='sale').flatMap(t=>[{id:t.document+'-sell',category:'selling',date:t.date,due:C.plus(t.date,14),minor:t.expenseKgsMinor||0,income:false},{id:t.document+'-tax',category:'tax',date:t.date,due:C.plus(t.date,14),minor:t.taxKgsMinor||0,income:false}])];
+}
+function report(input,p,filters={}){
+ const s=migrate(input),f=s.finance,m=C.metrics(s,p,filters),restricted=!!(filters.owner||filters.make||filters.search),cats={};
+ const saleRows=m.saleRows.map(t=>{
+   const d=s.deals.find(x=>x.id===t.dealId),purchase=f.purchases.find(x=>x.vehicleId===d.vehicleId&&x.date<=t.date);
+   const wd=purchase?sum(f.writeDowns.filter(x=>x.vehicleId===d.vehicleId&&x.date<=t.date)):0;
+   return {document:t.document,vehicleId:d.vehicleId,date:t.date,revenue:C.convertMinor(t.minor,t.currency),cost:purchase?Math.max(0,totalCost(purchase)-wd):null,components:purchase?{purchase:purchase.purchase,logistics:purchase.logistics,customs:purchase.customs,prep:purchase.prep,writeDown:-wd}:null,selling:t.expenseKgsMinor,tax:t.taxKgsMinor};
+ });
+ const cost=saleRows.some(t=>t.cost==null)?null:sum(saleRows,t=>t.cost),gross=cost==null?null:m.revenue-cost;
+ for(const k in categories)cats[k]=restricted?null:sum(f.accruals.filter(x=>x.category===k&&inRange(x.date,p)));
+ const selling=restricted?null:cats.selling+sum(saleRows,x=>x.selling),tax=restricted?null:cats.tax+sum(saleRows,x=>x.tax);
+ const admin=restricted?null:Object.keys(cats).filter(k=>k.startsWith('admin.')).reduce((a,k)=>a+cats[k],0);
+ const wd=restricted?null:sum(f.writeDowns.filter(x=>inRange(x.date,p)));
+ const operating=gross==null||restricted?null:gross-selling-admin-cats.marketing-wd;
+ const pretax=operating==null?null:operating+cats['finance.income']-cats['finance.expense']+cats['other.income']-cats['other.expense'];
+ const net=pretax==null?null:pretax-tax;
+ const totalExpenses=net==null?null:cost+selling+admin+cats.marketing+wd+cats['finance.expense']+cats['other.expense']+tax;
+ const ledger=obligations(s),paid=(id,end)=>sum(f.payments.filter(x=>x.ref===id&&x.date<=end));
+ const cashEvents=[...s.transactions.filter(t=>t.kind!=='sale').map(t=>({id:t.document,date:t.date,kind:'operating.'+(t.kind==='refund'?'out':'in'),minor:C.convertMinor(t.minor,t.currency)})),...f.payments.flatMap(x=>{const ref=ledger.find(o=>o.id===x.ref);return ref?[{...x,kind:'operating.'+(ref.income?'in':'out')}]:[]}),...f.cash];
+ const cashNet=rows=>sum(rows,x=>x.kind.endsWith('.in')?x.minor:-x.minor);
+ const opening=restricted?null:f.opening+cashNet(cashEvents.filter(x=>x.date<p.start)),events=cashEvents.filter(x=>inRange(x.date,p));
+ const receipt=restricted?null:sum(events.filter(x=>x.kind.endsWith('.in'))),payments=restricted?null:sum(events.filter(x=>x.kind.endsWith('.out'))),closing=restricted?null:opening+receipt-payments;
+ const advances=sum(C.selected(s,filters).filter(d=>!C.totalMinor(s,d.id,['sale'],p.end)),d=>Math.max(0,C.totalMinor(s,d.id,['deposit','receipt'],p.end)-C.totalMinor(s,d.id,['refund'],p.end)));
+ const unpaid=ledger.filter(x=>x.date<=p.end).map(x=>({...x,remaining:Math.max(0,x.minor-paid(x.id,p.end))})).filter(x=>x.remaining>0);
+ const payable=restricted?null:sum(unpaid.filter(x=>!x.income),x=>x.remaining);
+ const inventoryAt=end=>f.purchases.filter(x=>x.date<=end&&C.availableAt(s,x.vehicleId,end)!=='sold'&&(!filters.make||C.carOf(s,x.vehicleId)?.make===filters.make)).map(x=>({...x,age:C.dayDiff(x.date,end),status:C.availableAt(s,x.vehicleId,end),value:Math.max(0,totalCost(x)-sum(f.writeDowns.filter(w=>w.vehicleId===x.vehicleId&&w.date<=end)))}));
+ const inv=restricted?[]:inventoryAt(p.end),known=restricted?null:sum(inv,x=>x.value),unknown=restricted?null:s.vehicles.filter(v=>C.availableAt(s,v.id,p.end)&&C.availableAt(s,v.id,p.end)!=='sold'&&!f.purchases.some(x=>x.vehicleId===v.id&&x.date<=p.end)).length;
+ let avgInv=null;if(!restricted&&!unknown){let total=0,count=0;for(let d=p.start;d<=p.end;d=C.plus(d,1)){total+=sum(inventoryAt(d),x=>x.value);count++}avgInv=count?Math.round(total/count):null;}
+ const turnover=cost!=null&&avgInv>0?cost/avgInv:null;
+ const horizon=C.plus(p.end,14),arRows=s.transactions.filter(t=>t.kind==='sale'&&t.date<=p.end).map(t=>({id:t.document,due:f.due[t.document],remaining:Math.max(0,C.convertMinor(t.minor,t.currency)-C.totalMinor(s,t.dealId,['deposit','receipt'],p.end)+C.totalMinor(s,t.dealId,['refund'],p.end))})).filter(x=>x.remaining>0);
+ const forecastIn=restricted||arRows.some(x=>!x.due)?null:sum(arRows.filter(x=>x.due<=horizon),x=>x.remaining)+sum(unpaid.filter(x=>x.income&&x.due<=horizon),x=>x.remaining);
+ const forecastOut=restricted||unpaid.some(x=>!x.due)?null:sum(unpaid.filter(x=>!x.income&&x.due<=horizon),x=>x.remaining);
+ const forecast=closing==null||forecastIn==null||forecastOut==null?null:closing+forecastIn-forecastOut;
+ const plan=!restricted&&p.start.slice(8)==='01'&&p.start.slice(0,7)===p.end.slice(0,7)&&s.targets[p.start.slice(0,7)]?{revenue:s.targets[p.start.slice(0,7)].revenue,cost:Math.round(s.targets[p.start.slice(0,7)].revenue*.82),admin:23000000,marketing:4500000,selling:4500000}:null;
+ return {revenue:m.revenue,cost,gross,grossMargin:gross!=null&&m.revenue?100*gross/m.revenue:null,admin,selling,marketing:cats.marketing,wd,operating,pretax,tax,net,totalExpenses,cats,opening,receipt,payments,closing,events,advances,payable,inventory:unknown?null:known,inventoryKnown:known,inventoryUnknown:unknown,inv,avgInv,turnover,ar:m.outstanding,saleRows,unpaid,forecastIn,forecastOut,forecast,forecastGap:forecast==null?null:Math.max(0,-forecast),horizon,plan,restricted,ledger,accrualRows:f.accruals.filter(x=>inRange(x.date,p))};
+}
+function apply(input,o){
+ const s=migrate(input),f=s.finance;
+ if(o.revision!==s.revision)throw new C.DomainError('Данные изменились.',409);
+ if(!o.actionType.startsWith('finance')){
+  const r=C.apply(s,o);
+  if(o.actionType==='stage'&&o.stage==='won')r.state.finance.due[o.document]=C.plus(o.date,7);
+  return r;
+ }
+ const t=date(o.date),id=String(o.document||'').trim();
+ if(!/^DEMO-[A-Za-z0-9-]{2,60}$/.test(id))throw new C.DomainError('Учебный документ DEMO-...');
+ if([...f.purchases,...f.accruals,...f.payments,...f.writeDowns,...f.cash,...s.transactions.map(t=>({id:t.document}))].some(x=>x.id.toUpperCase()===id.toUpperCase()))throw new C.DomainError('Дубликат документа.',409);
+ if(o.actionType==='financeAccrual'){
+  if(!categories[o.category]||!minor(o.amount))throw new C.DomainError('Категория и сумма обязательны.');
+  const due=date(o.due,'2027-12-31');if(due<t)throw new C.DomainError('Срок раньше начисления.');
+  f.accruals.push({id,category:o.category,date:t,due,minor:minor(o.amount)});
+ }else if(o.actionType==='financePayment'){
+  const ref=obligations(s).find(x=>x.id===o.ref),amount=minor(o.amount);
+  if(!ref||!amount||t<ref.date||amount>ref.minor-sum(f.payments.filter(x=>x.ref===ref.id)))throw new C.DomainError('Платёж не соответствует остатку обязательства.');
+  f.payments.push({id,ref:ref.id,date:t,minor:amount});
+ }else if(o.actionType==='financePurchase'){
+  const v=C.carOf(s,o.vehicleId),due=date(o.due,'2027-12-31');
+  if(!v||f.purchases.some(x=>x.vehicleId===v.id)||due<t)throw new C.DomainError('VIN уже имеет себестоимость либо неверный срок.');
+  const x={id,vehicleId:v.id,date:t,due,purchase:minor(o.purchase),logistics:minor(o.logistics),customs:minor(o.customs),prep:minor(o.prep)};
+  if(!x.purchase)throw new C.DomainError('Укажи цену закупки.');
+  f.purchases.push(x);
+ }else throw new C.DomainError('Неизвестная финансовая операция.');
+ s.revision++;s.audit.unshift({id:'A'+String(s.revision).padStart(5,'0'),action:o.actionType,entity:id,date:t});return {state:s,resultId:id};
+}
+return {seed,migrate,report,apply,categories,totalCost,obligations};
+})();
 </script><script>'use strict';
-const C=globalThis.CrmAuto,$=id=>document.getElementById(id);
-let state=C.seed(),page='dashboard',mode='browser',adaptor=null,dealFilter='',shopFilter={status:'',make:'',sort:'available',query:''};
+const C=globalThis.CrmAuto,F=globalThis.FinanceModel,$=id=>document.getElementById(id);
+let state=F.seed(),page='dashboard',mode='browser',adaptor=null,dealFilter='',shopFilter={status:'',make:'',sort:'available',query:''};
 let filters={mode:'month',month:'2026-12',year:'2026',start:'2026-12-01',end:C.AS_OF,owner:'',make:'',search:'',currency:'KGS'};
 const pageInfo={dashboard:['Дашбоорд','Контроль продаж, денег, задач и воронки за выбранный период'],kanban:['Кан Бан','Следующий шаг и ответственный видны в каждой сделке'],clients:['Клиенты','Одна строка — полный контекст. Открывай карточку, чтобы продолжить работу'],shop:['Магазин','В наличии, под заказ, резерв и продано — единая витрина автомобилей']};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -344,10 +455,10 @@ function previousPeriod(p){
  return start>=C.FIRST?{start,end}:null;
 }
 function dashboard(){
- const p=safePeriod(),m=C.metrics(state,p,filters),currency=filters.currency,prev=previousPeriod(p),prior=prev?C.metrics(state,prev,filters):null;
+ const p=safePeriod(),m=C.metrics(state,p,filters),f=F.report(state,p,filters),currency=filters.currency,prev=previousPeriod(p),prior=prev?C.metrics(state,prev,filters):null;
  const delta=(key)=>{if(!prior)return 'сравнение недоступно';const d=m[key]-prior[key],moneyKey=['revenue','net'].includes(key);return (d>0?'+':'')+(moneyKey?displayMoney(d):n(d))+' к предыдущему периоду'};
- const counts='<div class="metrics">'+metric('leads','Новые заявки',n(m.lead),'дата поступления · '+delta('lead'))+metric('sales','Продано',n(m.sales)+' авто','дата реализации · '+delta('sales'))+moneyMetric('revenue','Выручка',m.revenue,delta('revenue'))+moneyMetric('net','Чистая прибыль',m.net,delta('net'))+'</div>';
- const finances='<div class="metrics">'+moneyMetric('deposit','Получено задатков',m.depositSum,n(m.deposit)+' операций')+moneyMetric('receipts','Фактические поступления',m.receipt,'вкл. задатки − возвраты')+moneyMetric('expenses','Себестоимость и расходы',m.expenses,'по реализациям периода')+moneyMetric('avg','Средний чек',m.avg,'выручка / количество продаж')+metric('margin','Валовая маржа',m.margin==null?'Нет данных':n(m.margin)+' %','валовая прибыль / выручка')+moneyMetric('outstanding','Остаток к оплате',m.outstanding,'по продажам на конец периода')+metric('active','Активные сделки',n(m.active),'на конец периода')+metric('overdue','Просроченные задачи',p.end===C.AS_OF?n(m.overdue):'Нет данных',p.end===C.AS_OF?'на дату среза':'только актуальный срез')+'</div>';
+ const counts='<div class="metrics">'+metric('leads','Новые заявки',n(m.lead),'дата поступления · '+delta('lead'))+metric('sales','Продано',n(m.sales)+' авто','дата реализации · '+delta('sales'))+moneyMetric('revenue','Выручка',m.revenue,delta('revenue'))+moneyMetric('net','Чистая прибыль',f.net,'после всех расходов и налогов')+'</div>';
+ const finances='<div class="metrics">'+moneyMetric('deposit','Получено задатков',m.depositSum,n(m.deposit)+' операций')+moneyMetric('receipts','Фактические поступления',m.receipt,'вкл. задатки − возвраты')+moneyMetric('expenses','Все расходы',f.totalExpenses,'по начислению')+moneyMetric('avg','Средний чек',m.avg,'выручка / количество продаж')+metric('margin','Валовая маржа',f.grossMargin==null?'Нет данных':n(f.grossMargin)+' %','валовая прибыль / выручка')+moneyMetric('outstanding','Остаток к оплате',m.outstanding,'по продажам на конец периода')+metric('active','Активные сделки',n(m.active),'на конец периода')+metric('overdue','Просроченные задачи',p.end===C.AS_OF?n(m.overdue):'Нет данных',p.end===C.AS_OF?'на дату среза':'только актуальный срез')+'</div>';
  const stages=C.STAGES.map(([k,label])=>'<button class="row-btn funnel-row" data-filter-stage="'+k+'"><span>'+esc(label)+'</span><div class="track"><i style="width:'+100*m.pipeline[k].length/Math.max(1,...Object.values(m.pipeline).map(x=>x.length))+'%"></i></div><b>'+m.pipeline[k].length+'</b></button>').join('');
  const taskRows=m.dueRows.sort((a,b)=>a.due.localeCompare(b.due)).map(d=>'<button class="row-btn task-row" data-deal="'+d.id+'"><div><strong>'+esc(C.nameOf(state,d.clientId))+'</strong><span>'+esc(d.nextAction)+' · '+esc(d.owner)+'</span></div>'+taskBadge(d)+'</button>').join('');
  const months=[];let d=p.start.slice(0,7)+'-01';while(d<=p.end){const e=monthEnd(d.slice(0,7)),sub={start:d<p.start?p.start:d,end:e>p.end?p.end:e};const z=C.metrics(state,sub,filters);months.push([d.slice(0,7),z.sales,z.revenue]);d=C.plus(e,1)}
@@ -356,7 +467,7 @@ function dashboard(){
  const planHTML=plan?'<div class="glass panel"><h2>План / факт · цели месяца</h2>'+[['Заявки',m.lead,plan.lead],['Продажи',m.sales,plan.sales],['Выручка',m.revenue,plan.revenue]].map(([label,actual,target],i)=>'<div class="bar-row"><span>'+label+'</span><div class="track"><i style="width:'+Math.min(100,actual*100/target)+'%"></i></div><b>'+(i===2?displayMoney(actual)+' / '+displayMoney(target):actual+' / '+target)+' · '+n(actual*100/target)+'%</b></div>').join('')+'<p class="muted">Учебный месячный план, факт до даты среза. По фильтрам без отдельного плана — нет данных.</p></div>':'<div class="glass panel"><h2>План / факт</h2><p class="muted">Нет согласованного учебного плана для этого периода и фильтров.</p></div>';
  const stock=Object.entries(C.STATUS).map(([k,l])=>{const q=state.vehicles.filter(v=>(!filters.make||v.make===filters.make)&&C.availableAt(state,v.id,p.end)===k).length;return '<button class="row-btn task-row" data-shop-stage="'+k+'"><strong>'+l+'</strong><b>'+q+' авто</b></button>'}).join('');
  return '<div class="section-head"><h2>Итоги продаж</h2><small>'+fmtPeriod(p)+' · '+(prev?'сравнение '+fmtPeriod(prev):'нет предыдущих данных')+'</small></div>'+counts+
- '<div class="section-head"><h2>Финансы и контроль</h2><small>Выручка ≠ поступления · USD и KGS</small></div>'+finances+
+ '<div class="section-head"><h2>Финансы и контроль</h2><small>Выручка ≠ поступления · USD и KGS</small></div>'+finances+financePanel(f,p)+
  '<div class="section-head"><h2>Воронка и задачи</h2><small>Статусы на конец периода / задачи на актуальный срез</small></div><div class="split"><div class="glass panel"><h2>Этапы продаж</h2>'+stages+'<button class="link-btn" data-page-jump="kanban">Открыть Кан Бан →</button></div><div class="glass panel"><h2>Следующий контакт</h2>'+(taskRows||'<p class="muted">Нет задач с наступившим сроком.</p>')+'<button class="link-btn" data-client-tasks="overdue">Все просроченные →</button></div></div>'+
  '<div class="section-head"><h2>Движение бизнеса</h2><small>Сумма / количество продаж</small></div><div class="split"><div class="glass panel"><h2>Динамика реализации</h2>'+trend+'</div><div class="glass panel"><h2>Магазин · наличие</h2>'+stock+'</div></div>'+ '<div class="section-head"><h2>Цели продаж</h2></div>'+planHTML;
 }
@@ -423,6 +534,7 @@ function dealDetail(id){
  '<div class="subpanel"><h3>История</h3><ul class="history">'+[...d.history].reverse().map(e=>'<li><small>'+dateLabel(e.date)+' · '+(e.type==='stage'?C.stageNames[e.stage]:e.type==='task'?'Задача':e.type==='touch'?'Контакт':e.type==='payment'?'Поступление':'Заметка')+'</small><p>'+esc(e.note)+'</p></li>').join('')+'</ul></div>');
 }
 function metricDetail(key){
+ if(['net','expenses','margin'].includes(key))return financeDetail('pnl');
  const p=safePeriod(),m=C.metrics(state,p,filters),dRows={leads:m.leadRows,active:m.activeRows,overdue:m.dueRows.filter(d=>d.due<C.AS_OF)},tRows={sales:m.saleRows,revenue:m.saleRows,net:m.saleRows,avg:m.saleRows,margin:m.saleRows,expenses:m.saleRows,deposit:m.depositRows,receipts:m.receiptRows};
  if(key==='outstanding'){const rows=C.selected(state,filters).filter(d=>C.totalMinor(state,d.id,['sale'],p.end)>C.totalMinor(state,d.id,['deposit','receipt'],p.end)-C.totalMinor(state,d.id,['refund'],p.end));return open('Остаток по продажам','<p class="muted">'+fmtPeriod(p)+'</p>'+rows.map(d=>'<div class="task-row">'+listButton(d)+'<b>'+displayMoney(C.totalMinor(state,d.id,['sale'],p.end)-C.totalMinor(state,d.id,['deposit','receipt'],p.end)+C.totalMinor(state,d.id,['refund'],p.end))+'</b></div>').join(''))}
  if(dRows[key])return open('Расшифровка · '+dRows[key].length,'<p class="muted">'+fmtPeriod(p)+'</p>'+ (dRows[key].map(d=>'<div class="task-row">'+listButton(d)+stageBadge(currentStage(d))+'</div>').join('')||'<p>Нет данных</p>'));
@@ -433,7 +545,7 @@ function form(title,action,fields,defaults={},after=null){
  open(title,'<p class="field-note">Учебный режим. Не вводи реальные личные данные или платежи.</p><form id="crmForm"><div class="form-grid">'+fields+'</div><p id="formError" class="error" role="alert"></p><div class="form-actions"><button type="button" data-action="close-modal">Отмена</button><button class="primary" type="submit" id="saveForm">Сохранить</button></div></form>');
  const f=$('crmForm');f.addEventListener('submit',async ev=>{
   ev.preventDefault();const b=$('saveForm');b.disabled=true;$('formError').textContent='';
-  try{const data=Object.fromEntries(new FormData(f));for(const k of ['amount','expense','tax','receiptAmount','year','mileage','price','cost'])if(k in data)data[k]=Number(data[k]||0);if('returnConfirmed' in data)data.returnConfirmed=true;
+  try{const data=Object.fromEntries(new FormData(f));for(const k of ['amount','expense','tax','receiptAmount','year','mileage','price','cost','purchase','logistics','customs','prep'])if(k in data)data[k]=Number(data[k]||0);if('returnConfirmed' in data)data.returnConfirmed=true;
    const cmd={...defaults,...data,actionType:action,revision:state.revision};const result=await applyCommand(cmd);
    $('modal').close();render(true);toast('Сохранено в учебной CRM');if(after)after(result);
   }catch(e){$('formError').textContent=e.message;b.disabled=false}
@@ -473,7 +585,7 @@ function vehicleForm(){
 function stockForm(id){form('Прибытие в магазин','stock',dayField('date','Дата прибытия')+field('document','Учебный документ поставки','text','DEMO-ARR-'+id,'required'),{vehicleId:id},()=>vehicleDetail(id))}
 function applyCommand(cmd){
  if(adaptor)return adaptor.apply(cmd).then(r=>{state=r.state;return r});
- const r=C.apply(state,cmd);state=r.state;return Promise.resolve(r);
+ const r=F.apply(state,cmd);state=r.state;return Promise.resolve(r);
 }
 function exportCSV(){
  const rows=[['Клиент','Учебный контакт','Этап','Автомобиль','Ответственный','Следующее действие','Срок'],...filteredDeals().map(d=>[C.nameOf(state,d.clientId),currentClient(d).contact,C.stageNames[currentStage(d)],C.vehicleTitle(currentVehicle(d)),d.owner,d.nextAction,d.due||''])];
@@ -487,6 +599,8 @@ $('search').oninput=e=>{filters.search=e.target.value;render()};
 $('controls').onchange=e=>{const map={filterMode:'mode',filterMonth:'month',filterYear:'year',filterStart:'start',filterEnd:'end',filterOwner:'owner',filterMake:'make',filterCurrency:'currency'};if(map[e.target.id])filters[map[e.target.id]]=e.target.value;if(e.target.id==='dealFilter')dealFilter=e.target.value;if(e.target.id==='shopMake')shopFilter.make=e.target.value;if(e.target.id==='shopStatus')shopFilter.status=e.target.value;if(e.target.id==='shopSort')shopFilter.sort=e.target.value;render(e.target.id==='filterMode')};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.finance){financeDetail(d.finance);return;}
+ if(d.finForm){financeForm(d.finForm);return;}
  if(d.page){dealFilter='';filters.stage='';go(d.page)}
  else if(d.pageJump){dealFilter='';filters.stage='';go(d.pageJump)}
  else if(d.filterStage){dealFilter='';filters.stage=d.filterStage;go('kanban')}
@@ -519,6 +633,30 @@ $('content').addEventListener('drop',e=>{const lane=e.target.closest('.lane');if
 $('content').addEventListener('dragend',()=>{dragged=null;document.querySelectorAll('.dragover').forEach(x=>x.classList.remove('dragover'))});
 window.addEventListener('hashchange',()=>{const p=location.hash.slice(1);if(pageInfo[p]&&p!==page){page=p;render(true)}});
 page=pageInfo[location.hash.slice(1)]?location.hash.slice(1):'dashboard';render(true);
+function pnlRows(f){return [['Выручка',f.revenue],['Себестоимость проданных авто',f.cost],['Валовая прибыль',f.gross],['Коммерческие расходы',f.selling],['Административные расходы',f.admin],['Маркетинг',f.marketing],['Уценка запасов',f.wd],['Операционная прибыль',f.operating],['Финансовые доходы',f.cats['finance.income']],['Финансовые расходы',f.cats['finance.expense']],['Прочие доходы',f.cats['other.income']],['Прочие расходы',f.cats['other.expense']],['Прибыль до налога',f.pretax],['Налоги',f.tax],['Чистая прибыль',f.net]];}
+function financialRows(rows){return rows.map(([l,v])=>row(l,displayMoney(v))).join('');}
+function financePanel(f,p){
+ const expenses=[['Себестоимость',f.cost],['Коммерческие',f.selling],['Административные',f.admin],['Маркетинг',f.marketing],['Уценка',f.wd],['Финансовые',f.cats['finance.expense']],['Прочие',f.cats['other.expense']],['Налоги',f.tax]];
+ const chart=expenses.map(([label,value])=>'<div class="bar-row"><span>'+label+'</span><div class="track"><i style="width:'+(value==null||!f.totalExpenses?0:Math.min(100,value*100/f.totalExpenses))+'%"></i></div><b>'+displayMoney(value)+'</b></div>').join('');
+ const plan=f.plan?[['Выручка',f.revenue,f.plan.revenue],['Себестоимость',f.cost,f.plan.cost],['Административные',f.admin,f.plan.admin],['Маркетинг',f.marketing,f.plan.marketing],['Коммерческие',f.selling,f.plan.selling]].map(([l,a,t])=>row(l,displayMoney(a)+' / '+displayMoney(t)+' · '+(a==null||!t?'—':n((a-t)*100/t)+'% Δ'))).join(''):'<p class="muted">Нет плана по выбранному периоду.</p>';
+ return '<div class="section-head"><h2>Финансовая модель</h2><small>Начисления отдельно от кассы · учебные данные · '+fmtPeriod(p)+'</small></div><div class="split"><div class="glass panel"><h2>Прибыли и убытки · P&amp;L</h2>'+financialRows(pnlRows(f))+'<button class="link-btn" data-finance="pnl">Расшифровка по VIN →</button></div><div class="glass panel"><h2>Структура расходов</h2>'+chart+'<button class="link-btn" data-finance="admin">Административные расходы · детализация →</button><h2 class="fin-subhead">План / факт · финансы</h2>'+plan+'<small class="muted">Цели полного месяца, факт до среза.</small></div></div>'+
+ '<div class="split"><div class="glass panel"><h2>Движение денежных средств</h2>'+financialRows([['Остаток на начало',f.opening],['Все поступления',f.receipt],['Все выплаты',f.payments],['Остаток на конец',f.closing],['Дебиторская задолженность',f.ar],['Авансы покупателей',f.advances],['Кредиторская задолженность',f.payable]])+'<button class="link-btn" data-finance="cash">Касса · расшифровка →</button> <button class="link-btn" data-finance="payable">Обязательства →</button></div><div class="glass panel"><h2>Запасы и прогноз на 14 дней</h2>'+financialRows([['Балансовая стоимость запасов',f.inventory],['Средние запасы',f.avgInv],['Ожидаемые поступления',f.forecastIn],['Ожидаемые выплаты',f.forecastOut],['Прогноз остатка',f.forecast],['Прогноз кассового разрыва',f.forecastGap]])+row('Оборачиваемость запасов',f.turnover==null?'Нет данных':n(f.turnover)+'× за период')+row('VIN в запасах',f.restricted?'Нет данных':f.inv.length+' · без подтверждения '+f.inventoryUnknown)+'<small class="muted">Прогноз до '+dateLabel(f.horizon)+' по имеющимся обязательствам, без предположений о будущих продажах.</small><br><button class="link-btn" data-finance="inventory">VIN · возраст и капитал →</button></div></div><div class="glass panel fin-actions"><h2>Учебный финансовый журнал</h2><button data-fin-form="accrual">+ Начисление</button> <button data-fin-form="payment">+ Оплата</button> <button data-fin-form="purchase">+ Закупка VIN</button><small class="muted">Учебные данные. При фильтре менеджера или марки общие расходы не распределяются автоматически.</small></div>';
+}
+function financeDetail(key){
+ const f=F.report(state,safePeriod(),filters);
+ if(key==='pnl')return open('P&L · расшифровка',financialRows(pnlRows(f))+'<h3>Реализации по VIN</h3>'+f.saleRows.map(x=>row(C.vehicleTitle(C.carOf(state,x.vehicleId))+' · '+x.document,'Выручка '+displayMoney(x.revenue)+' / COGS '+displayMoney(x.cost)+' / валовая '+displayMoney(x.cost==null?null:x.revenue-x.cost))).join(''));
+ if(key==='admin')return open('Расходы · категории',financialRows(Object.keys(F.categories).map(k=>[F.categories[k],f.cats[k]]))+'<h3>Начисления по документам</h3>'+(!f.restricted?f.accrualRows.map(x=>row(F.categories[x.category]+' · '+dateLabel(x.date)+' · '+x.id,displayMoney(x.minor))).join(''):'<p>Общие расходы не распределены.</p>'));
+ if(key==='cash')return open('Движение денег',financialRows([['Начало',f.opening],['Конец',f.closing]])+(!f.restricted?f.events.map(x=>row(dateLabel(x.date)+' · '+x.id+' · '+({operating:'Операционная',financing:'Финансовая',investing:'Инвестиционная'}[x.kind.split('.')[0]]),(x.kind.endsWith('.in')?'+':'−')+displayMoney(x.minor))).join(''):'<p>Выбери всю компанию.</p>'));
+ if(key==='payable')return open('Открытые обязательства',(!f.restricted?f.unpaid.map(x=>row(x.id+' · срок '+dateLabel(x.due)+(x.income?' · к получению':' · к оплате'),displayMoney(x.remaining))).join(''):'<p>Выбери всю компанию.</p>'));
+ return open('Запасы по VIN',f.inv.map(x=>row(C.vehicleTitle(C.carOf(state,x.vehicleId))+' · '+x.age+' дн. · '+C.STATUS[x.status],displayMoney(x.value))).join('')||'<p>Нет подтверждённых записей.</p>');
+}
+function financeForm(k){
+ const common=dayField('date','Дата')+field('document','Учебный документ','text','DEMO-FIN-'+Date.now(),'required maxlength="64"');
+ const due=dayField('due','Срок оплаты',C.plus(C.AS_OF,7),'2027-12-31');
+ if(k==='accrual')return form('Начисление · KGS','financeAccrual',common+due+fieldSel('category','Категория',Object.entries(F.categories))+numField('amount','Сумма, сом'));
+ if(k==='payment'){const f=F.report(state,{start:C.FIRST,end:C.AS_OF});return form('Оплата · KGS','financePayment',common+fieldSel('ref','Обязательство',f.unpaid.map(x=>[x.id,x.id+' · '+fmt(x.remaining)]))+numField('amount','Сумма, сом'));}
+ return form('Закупка · KGS','financePurchase',common+due+fieldSel('vehicleId','VIN',state.vehicles.filter(v=>!state.finance.purchases.some(x=>x.vehicleId===v.id)).map(v=>[v.id,v.vin+' · '+C.vehicleTitle(v)]))+numField('purchase','Закупка, сом')+numField('logistics','Логистика, сом',0,true)+numField('customs','Таможня, сом',0,true)+numField('prep','Подготовка, сом',0,true));
+}
 </script><script>'use strict';
 const storageKey='smart-crm-auto-v3-synthetic';
 function validLocal(s){
@@ -527,17 +665,17 @@ function validLocal(s){
 }
 function browserAdapter(){
  let stored=null,available=true;
- try{const raw=localStorage.getItem(storageKey);if(raw){const parsed=JSON.parse(raw);if(validLocal(parsed))stored=parsed;else localStorage.removeItem(storageKey)}localStorage.setItem(storageKey,JSON.stringify(stored||C.seed()))}catch{available=false}
+ try{const raw=localStorage.getItem(storageKey);if(raw){const parsed=JSON.parse(raw);if(validLocal(parsed))stored=F.migrate(parsed);else localStorage.removeItem(storageKey)}localStorage.setItem(storageKey,JSON.stringify(stored||F.seed()))}catch{available=false}
  if(stored)state=stored;mode=available?'browser':'memory';
  adaptor={async apply(cmd){
-  if(available){let newer=null;try{newer=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}if(validLocal(newer)&&newer.revision!==state.revision){state=newer;render(true);throw Error('В другой вкладке появились изменения. Карточки обновлены.')}
+  if(available){let newer=null;try{newer=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}if(validLocal(newer)&&newer.revision!==state.revision){state=F.migrate(newer);render(true);throw Error('В другой вкладке появились изменения. Карточки обновлены.')}
   }
-  const r=C.apply(state,cmd);
+  const r=F.apply(state,cmd);
   if(available)try{localStorage.setItem(storageKey,JSON.stringify(r.state))}catch{available=false;mode='memory'}
   return r;
  }};
  $('resetDemo').onclick=()=>open('Восстановить учебный набор','<p>Удалятся только изменения демонстрации в этом браузере. Исходный набор из 18 учебных клиентов будет восстановлен. Рабочие данные и другие сайты не затронуты.</p><div class="detail-actions"><button id="confirmReset" class="primary">Восстановить</button><button data-action="close-modal">Отмена</button></div>');
- $('modalBody').addEventListener('click',e=>{if(e.target.id==='confirmReset'){state=C.seed();if(available)try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}$('modal').close();render(true);toast('Учебный набор восстановлен')}});
+ $('modalBody').addEventListener('click',e=>{if(e.target.id==='confirmReset'){state=F.seed();if(available)try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}$('modal').close();render(true);toast('Учебный набор восстановлен')}});
  render(true);
 }
 
