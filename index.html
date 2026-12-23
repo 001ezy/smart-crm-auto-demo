@@ -1,0 +1,305 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SMART CRM AUTO · 云端车务</title>
+<style>
+:root{color-scheme:light;--bg:#edf3f3;--surface:#ffffffdf;--ink:#152d32;--muted:#4b666a;--line:#c9d9d9;--accent:#006858;--pale:#d9eee9;--gold:#9a5e16;--grid:#c2d2d3;--shadow:0 8px 28px #173d3b0b}
+:root.dark{color-scheme:dark;--bg:#0e1c20;--surface:#1a3035ed;--ink:#eff8f7;--muted:#afc7c9;--line:#3b565a;--accent:#93e4ce;--pale:#214844;--gold:#f1bd76;--grid:#436367;--shadow:none}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,var(--pale),transparent 38%),var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1480px;margin:auto;padding:20px clamp(12px,3vw,50px) 50px}h1{font-size:clamp(26px,3.1vw,46px);line-height:1.1;letter-spacing:-.045em;margin:0}h2{font-size:23px;margin:0 0 10px;letter-spacing:-.035em}h3{font-size:17px;margin:15px 0 6px}p{margin:6px 0}.top,.toolbar,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top{justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:680}.mark{width:30px;height:30px;display:grid;place-items:center;background:var(--accent);color:var(--bg);border-radius:9px}.mark svg{width:21px}.heading{margin:22px 0}.kicker,small,.muted,label{color:var(--muted)}.kicker{font-size:13px;letter-spacing:.08em;font-weight:650;margin-bottom:7px}.links{margin:12px 0}.links a{color:var(--accent);padding:10px 8px;text-decoration:none}button,select,input{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;min-height:44px;border-radius:9px;padding:7px 10px}button,select,summary{cursor:pointer}button:hover,a:hover{border-color:var(--accent);text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}label{display:grid;gap:3px;font-size:13px}label>*{width:100%;font-size:15px;min-width:0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.panel,details.filtershell,.kpi{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px}.panel,details.filtershell{padding:18px;margin:16px 0}.filtershell summary{min-height:32px;color:var(--accent);font-weight:600}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.kpi{text-align:left;padding:12px;display:flex;flex-direction:column;gap:4px}.kpi strong{font-size:clamp(20px,2vw,30px);line-height:1.1;letter-spacing:-.045em}.kpi small{font-size:12px}.kpi .delta{color:var(--accent)}.sectionhead{margin:25px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.split{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.split>*{min-width:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:9px 8px 9px 0}th{color:var(--muted);font-weight:550}td button{color:var(--accent);font-size:14px}.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.minor{font-size:14px;color:var(--muted)}.bars{display:grid;gap:5px}.barrow{display:grid;grid-template-columns:60px 1fr 30px;gap:10px;align-items:center}.track{background:var(--bg);height:9px}.bar{display:block;height:100%;background:var(--accent)}.alert{color:var(--gold)}dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(580px,94vw);max-height:86vh;box-shadow:0 12px 55px #0003;padding:20px}dialog::backdrop{background:#10212480;backdrop-filter:blur(4px)}dialog .close{float:right}dt{color:var(--muted)}dd{margin:0}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}footer{color:var(--muted);font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap}.nowrap{white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.split{grid-template-columns:1fr}.split .panel{margin:6px 0}}
+@media(max-width:620px){.grid,.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{gap:5px}.links{gap:0}.panel,details.filtershell{padding:12px}.top{align-items:flex-start}.kpi{padding:11px}.sectionhead{display:block}.detailgrid{grid-template-columns:1fr}.heading{margin:17px 0}.tablewide{min-width:570px}}
+@page{size:A4 landscape;margin:11mm}@media print{*{box-shadow:none!important}body,main,.panel,.kpi{background:white!important;color:black!important}main{padding:0;max-width:100%}.toolbar,.links,.filtershell,.actions,dialog,button.close{display:none!important}.grid{grid-template-columns:repeat(6,1fr)}.split{display:block}.panel,.kpi,tr{break-inside:avoid}.scroll{overflow:visible}.bar{print-color-adjust:exact}.sectionhead{margin-top:12px}table{font-size:10pt}.heading{margin:10px 0}}
+</style><body><main>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 16V9l5-4 4 3 4-3 5 4v7l-5 4-4-3-4 3z"/></svg></span><span data-t="brand"></span></div><div class="toolbar"><select id="lang" aria-label="Language / Язык"><option value="ru">Русский</option><option value="zh">中文</option></select><select id="currency" aria-label="KGS / CNY / USD"><option>KGS</option><option>CNY</option><option>USD</option></select><button id="theme"></button></div></header>
+<div class="heading"><div class="kicker" data-t="demo"></div><h1 data-t="title"></h1><p id="periodLabel" class="muted"></p></div>
+<nav class="links"><a href="#ops" data-t="fleet"></a><a href="#finance" data-t="finance"></a><a href="#registry" data-t="registry"></a><a href="#market" data-t="market"></a></nav>
+<details class="filtershell"><summary data-t="filters"></summary><div class="filters" id="filters"></div></details>
+<div id="result" aria-live="polite"></div>
+<footer id="foot"></footer></main><dialog id="drawer"><button type="button" class="close" id="close"></button><div id="detail"></div></dialog>
+<script>'use strict';
+const FIRST='2025-01-01', LAST='2026-11-30', DAY=86400000;
+const iso=time=>new Date(time).toISOString().slice(0,10);
+const plus=(date,n)=>iso(Date.parse(date)+n*DAY);
+const days=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/DAY);
+const monthEnd=date=>iso(Date.UTC(+date.slice(0,4),+date.slice(5,7),0));
+const monthStart=date=>date.slice(0,7)+'-01';
+const stages=['buy','export','road','arrive','clear','list','reserve','sell'];
+const specs=[
+ ['BYD','Song Plus','DM-i','Flagship',2024,112000,1960000],['Geely','Monjaro','KX11','Luxury',2023,129000,2210000],
+ ['Zeekr','001','WE','100 kWh',2024,168000,2850000],['BYD','Qin Plus','DM-i','Leading',2023,84000,1500000]
+];
+// All rates are synthetic snapshots. Never use a rate newer than its valuation date.
+const rates=[['2025-01-01',12,87],['2026-10-01',12.2,87.4],['2026-11-01',12.3,87.5]];
+function fx(date,currency){const snap=rates.filter(row=>row[0]<=date).at(-1);return snap?{date:snap[0],rate:({CNY:snap[1],USD:snap[2],KGS:1})[currency]}:null}
+const sum=values=>values.reduce((a,b)=>a+b,0);
+const trips=[
+ ['2026-08-25',0],['2026-09-01',1],['2026-09-10',3],['2026-09-19',0],['2026-09-27',2],
+ ['2026-10-01',1],['2026-10-05',0],['2026-10-10',3],['2026-10-13',0],['2026-10-17',2],
+ ['2026-10-20',1],['2026-10-24',3],['2026-10-29',0],['2026-11-02',1],['2026-11-06',2],
+ ['2026-11-10',0],['2026-11-13',3],['2026-11-17',1],['2026-11-21',0],['2026-11-25',2],['2026-11-29',3]
+];
+function vehicle([purchase,specIndex],index){
+ const id=String(index+1).padStart(3,'0'),[make,model,generation,trim,year,price,retail]=specs[specIndex];
+ const transit=8+index%5+(index===17?9:0),arr=6+transit,clear=arr+2+index%4,sell=clear+7+index%8;
+ const offsets=[0,2,6,arr,clear,clear+1,sell-2,sell];
+ const dates=Object.fromEntries(stages.map((s,i)=>[s,plus(purchase,offsets[i])]));
+ const events=stages.filter(s=>dates[s]<=LAST).map(s=>({stage:s,date:dates[s],doc:s.toUpperCase()+'-'+id}));
+ const buy=price+index*100, sale=retail+index*3000;
+ const costs=[['buy',buy,'CNY',purchase],['freight',800+index*10,'USD',dates.road],['duty',82000+index*140,'KGS',dates.clear],['prep',10500,'KGS',dates.list],['other',3500,'KGS',dates.list]].map(([type,value,ccy,date])=>({type,value,ccy,date,kgs:value*fx(date,ccy).rate}));
+ const cost=sum(costs.map(x=>x.kgs)),oper=22000+index*100,tax=6000+index*50;
+ const rows=[];
+ function add(kind,amount,date,account,doc){rows.push({kind,amount:Math.round(amount*100)/100,date,account,doc:doc+'-'+id})}
+ add('out',costs[0].kgs*.7,purchase,'bank','ADV');add('out',costs[0].kgs*.3,plus(purchase,24),'bank','PAY');
+ costs.slice(1).forEach(c=>add('out',c.kgs,c.date,'bank',c.type));
+ add('in',sale*.8,dates.sell,'bank','RCV');add('in',sale*.2,plus(dates.sell,10),'cash','BAL');
+ add('out',oper,dates.sell,'cash','OPS');add('out',tax,dates.sell,'bank','TAX');
+ return {id,vin:'LDEMO0000'.replace('O','X')+'A'+id.padStart(7,'0'),make,model,generation,trim,year,km:11000+index*1230,country:'KG',origin:'CN',supplier:index%2?'East Auto Demo':'Jade Motors Demo',events,dates,costs,cost,oper,tax,sale,cash:rows,eta:plus(dates.road,10),book:sale-(index===9?10000:0),plan:{buy:purchase,arrive:plus(purchase,15),road:plus(purchase,5),sell:plus(purchase,28),profit:0.12*sale}};
+}
+// Repeated deliveries of the same source row do not create a second event.
+function uniqueEvents(rows){
+ const documents=new Map();
+ for(const event of rows){
+  const previous=documents.get(event.doc);
+  if(previous&&(previous.stage!==event.stage||previous.date!==event.date))throw new Error('Conflicting document '+event.doc);
+  documents.set(event.doc,event);
+ }
+ return [...documents.values()].sort((a,b)=>a.date.localeCompare(b.date));
+}
+const cars=trips.map(vehicle);
+for(const v of cars)v.events=uniqueEvents([...v.events,v.events[0]]);
+
+function state(v,end){return v.events.filter(e=>e.date<=end).at(-1)?.stage||null}
+function within(d,p){return d>=p.start&&d<=p.end}
+function flows(v,k,p){return v.events.some(e=>e.stage===k&&within(e.date,p))}
+function comparison(p,mode){
+ if(mode==='month'){const end=plus(monthStart(p.start),-1);return {start:monthStart(end),end}}
+ if(mode==='year')return {start:(+p.start.slice(0,4)-1)+p.start.slice(4),end:(+p.end.slice(0,4)-1)+p.end.slice(4)};
+ return {start:plus(p.start,-days(p.start,p.end)-1),end:plus(p.start,-1)}
+}
+function inScope(v,f,end){return (!f.make||v.make===f.make)&&(!f.model||v.model===f.model)&&(!f.country||v.country===f.country)&&(!f.status||state(v,end)===f.status)&&v.vin.includes((f.q||'').toUpperCase().trim())}
+function members(k,v,p){
+ const st=state(v,p.end);
+ if(['arrive','clear','sell','buy','road'].includes(k))return flows(v,k,p);
+ if(k==='uncleared')return st==='arrive';
+ if(k==='stock')return ['clear','list','reserve'].includes(st);
+ if(k==='show')return st==='list';
+ if(k==='transit')return st==='road';
+ return false;
+}
+function inPeriod(v,p){return v.cash.filter(c=>c.date<=LAST&&within(c.date,p))}
+function balances(v,end){
+ const payments=v.cash.filter(c=>c.date<=end);
+ const paid=sum(payments.filter(c=>c.kind==='in').map(c=>c.amount));
+ const received=state(v,end)==='sell'?v.sale:0;
+ const accrued=sum(v.costs.filter(c=>c.date<=end).map(c=>c.kgs))+(received?v.oper+v.tax:0);
+ const spent=sum(payments.filter(c=>c.kind==='out').map(c=>c.amount));
+ return {ar:received-paid,ap:Math.max(0,Math.round((accrued-spent)*100)/100)};
+}
+const opening={cash:200000,bank:14000000};
+const hasFilter=f=>Boolean(f.make||f.model||f.status||f.country||f.q);
+function stat(key,all,p,f={}){
+ if(p.start<FIRST||p.end>LAST||p.start>p.end)return {v:null,ids:[]};
+ const list=all.filter(v=>inScope(v,f,p.end));
+ const entries=list.map(v=>{
+  if(['arrive','uncleared','clear','stock','transit','show','sell','buy','road'].includes(key))return members(key,v,p)?1:null;
+  if(['revenue','gross','net','margin','avg','expenses','overhead','tax','cogs'].includes(key)){
+   if(!flows(v,'sell',p))return null;
+   return {revenue:v.sale,gross:v.sale-v.cost,net:v.sale-v.cost-v.oper-v.tax,margin:v.sale-v.cost,avg:v.sale,expenses:v.cost+v.oper+v.tax,overhead:v.oper,tax:v.tax,cogs:v.cost}[key];
+  }
+  if(['ar','ap','risk'].includes(key)){const b=balances(v,p.end);return (key==='risk'?b.ap/fx(v.dates.buy,'CNY').rate:b[key])||null}
+  const movements=inPeriod(v,p);
+  if(key==='in'||key==='out'){const hits=movements.filter(c=>c.kind===key);return hits.length?sum(hits.map(c=>c.amount)):null}
+  if(['cash','bank','forecast'].includes(key)){
+   let value=0,used=false;
+   for(const c of v.cash){
+    if(c.date<=p.end&&(c.account===key||key==='forecast')){value+=c.kind==='in'?c.amount:-c.amount;used=true}
+    // Only project open obligations or receivables already recognized at the cut-off.
+    if(key==='forecast'&&c.date>p.end&&c.date<=plus(p.end,14)&&
+       ((c.doc.startsWith('BAL-')&&state(v,p.end)==='sell')||(c.doc.startsWith('PAY-')&&state(v,p.end)))){value+=c.kind==='in'?c.amount:-c.amount;used=true}
+   }
+   return used?value:null;
+  }
+  if(key==='eta')return state(v,p.end)==='road'&&v.eta<p.end?1:null;
+  if(key==='travel')return flows(v,'arrive',p)?days(v.dates.road,v.dates.arrive):null;
+  if(key==='customs')return flows(v,'clear',p)?days(v.dates.arrive,v.dates.clear):null;
+  return null;
+ });
+ const chosen=list.filter((_,i)=>entries[i]!==null),total=sum(entries.filter(x=>x!==null));
+ let value=total;
+ if(['cash','bank','forecast'].includes(key))value=hasFilter(f)?null:total+(key==='forecast'?opening.cash+opening.bank:opening[key]);
+ if(key==='avg'||key==='travel'||key==='customs')value=chosen.length?total/chosen.length:null;
+ if(key==='margin')value=chosen.length?100*total/sum(chosen.map(v=>v.sale)):null;
+ return {v:value,ids:chosen,entries:chosen.map(v=>entries[list.indexOf(v)])};
+}
+function turnover(p,f){
+ const list=cars.filter(v=>inScope(v,f,p.end));const inventoryDays=sum(list.map(v=>Math.max(0,days(v.dates.arrive>p.start?v.dates.arrive:p.start,v.dates.sell<plus(p.end,1)?v.dates.sell:plus(p.end,1)))));
+ return inventoryDays?stat('sell',cars,p,f).v*(days(p.start,p.end)+1)/inventoryDays:null;
+}
+
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const labels={
+ brand:'SMART CRM AUTO|SMART CRM AUTO',demo:'Китай → Кыргызстан · Учебные данные|中国 → 吉尔吉斯斯坦 · 演示数据',title:'Отчёт импортёра|汽车进口经营报表',fleet:'Движение автомобилей|车辆流转',finance:'Финансы|财务',registry:'Реестр VIN|车辆台账',market:'Цены предложений|市场挂牌价',filters:'Период и фильтры|期间与筛选',
+ arrive:'Импортировано|到港入境',uncleared:'Не растаможены|待清关',clear:'Растаможены|完成清关',transit:'В пути|运输中',show:'Витрина|可售展车',sell:'Продано|已售交付',stock:'Растаможенный склад|已清关库存',buy:'Закуплено|已采购',road:'Отправлено|发运',export:'Экспортные документы|出口文件',list:'Доступно к продаже|上架',reserve:'Бронь|已预订',revenue:'Выручка|销售收入',gross:'Валовая прибыль|毛利',net:'Чистая прибыль|净利润',margin:'Валовая маржа|毛利率',expenses:'Расходы|费用与成本',cash:'Касса|现金',bank:'Банк|银行存款',ar:'Дебиторка|应收账款',ap:'Кредиторка|应付账款',forecast:'Прогноз на 14 дней|14天现金预测',avg:'Средний чек|平均成交额',risk:'Валютный риск|外汇敞口',in:'Поступления|收款',out:'Платежи|付款',eta:'Просроченные ETA|预计到达逾期',travel:'Среднее время в пути|平均运输天数',customs:'Среднее время таможни|平均清关天数',turn:'Оборачиваемость|库存周转次数',cogs:'Себестоимость продаж|已售车辆成本',overhead:'Отдел продаж|销售部门',tax:'Начисленный налог|计提税费',
+ mode:'Период|期间',month:'Месяц|月份',year:'Год|年份',custom:'Свой период|自定义',start:'С даты|开始日期',end:'По дату|结束日期',make:'Марка|品牌',model:'Модель|车型',status:'Статус на конец периода|期末状态',country:'Страна назначения|目的国',q:'Поиск VIN|搜索 VIN',all:'Все|全部',KG:'Кыргызстан|吉尔吉斯斯坦',KZ:'Казахстан|哈萨克斯坦',CN:'Китай|中国',empty:'Нет подходящих VIN|没有匹配的车辆',na:'Нет данных|暂无数据',new:'Новый показатель|新增指标',flow:'За период|期间发生',snapshot:'На конец периода|期末余额',prev:'Сравнение|对比期间',actual:'Факт|实际',plan:'План|计划',diff:'Отклонение|差额',qty:'Количество|数量',date:'Дата|日期',doc:'Документ|单据',source:'Источник|来源',close:'Закрыть|关闭',units:'шт.|辆',days:'дн.|天',grossPct:'Доходность продажи|销售利润率',sale:'Цена продажи|成交价',freight:'Доставка|运输费',duty:'Таможенные платежи|清关费用',prep:'Подготовка|整备费',other:'Прямые расходы|其他直接费用',cost:'Накопленная себестоимость|累计车辆成本',stage:'Этап|环节',account:'Ответственный|负责人',customsDoc:'Таможенная декларация|报关单',supplier:'Поставщик|供应商',origin:'Происхождение|原产国',cashStatus:'Расчёты клиента|客户结算',name:'Автомобиль|车辆',trip:'Логистика|物流',check:'Сверка документов|单据核对',rank:'Продажи по маркам и моделям|品牌及车型销量',trend:'Динамика продаж|销量趋势',budget:'План и факт|计划与实际',available:'Остаток|库存',marketnote:'Синтетические объявления · ноябрь 2026 · 10–40 тыс. км · без заявленных повреждений|模拟挂牌 · 2026年11月 · 1万至4万公里 · 无申报损伤',periodText:'Период отчёта|报表期间',cohort:'Сопоставимая комплектация|可比配置',median:'Медиана|中位数',mean:'Средняя|平均价',marketplace:'Площадка|平台',rating:'Средний чек и выручка|平均成交额和收入',themeDark:'Тёмная тема|深色',themeLight:'Светлая тема|浅色',generation:'Поколение|代次',trim:'Комплектация|配置',mileage:'Пробег|里程',stockNote:'Включает витрину и бронь|含可售及预订车辆',allCo:'По компании|全公司',filtersOn:'Фильтры|筛选条件',unit:'Единица|单位',data:'Основание|依据',offset:'Изменение|变化',etaDate:'План прибытия|预计到达',turnNote:'Продано / средний ежедневный остаток в стране|销量 / 境内日均库存',timing:'Сроки и запасы|时效与库存',demoDoc:'Тестовая выгрузка · пакет DEMO-11|测试数据 · 批次 DEMO-11',inc:'Поступление|收款',pay:'Платёж|付款',amount:'Сумма|金额',key:'Показатель|指标',statement:'Отчёт A4|打印 A4',fx:'Курс пересчёта|折算汇率',detail:'Карточка VIN|车辆明细',nothing:'Операций нет|无业务记录'
+};
+const zh=()=>$('lang').value==='zh';
+const tr=(ru,cn)=>zh()?cn:ru;
+const L=k=>(labels[k]||k).split('|')[zh()?1:0]||k;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tag=k=>'<span>'+esc(L(k))+'</span>';
+const OPT=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>';
+const f={mode:'month',month:'2026-11',year:'2026',start:'2026-11-01',end:LAST,make:'',model:'',status:'',country:'',q:''};
+const topKeys=['arrive','uncleared','clear','transit','show','sell'];
+const moneyKeys=['revenue','gross','net','expenses','cash','bank','ar','ap','forecast','avg','in','out','cogs','overhead','tax'];
+const balanceKeys=['uncleared','transit','show','stock','cash','bank','ar','ap','forecast','risk','eta'];
+const financeKeys=['revenue','gross','net','margin','avg','expenses','cash','bank','ar','ap','in','out','forecast','risk'];
+const num=(x,d=2)=>new Intl.NumberFormat(zh()?'zh-CN':'ru-RU',{maximumFractionDigits:d}).format(x);
+function period(){
+ if(f.mode==='custom')return {start:f.start,end:f.end};
+ const start=f.mode==='month'?f.month+'-01':f.year+'-01-01';
+ const end=f.mode==='month'?monthEnd(start):f.year+'-12-31';
+ return {start,end:end>LAST?LAST:end};
+}
+function money(amount,p){const c=$('currency').value,rate=fx(p.end,c);return amount==null||!rate?L('na'):num(amount/rate.rate)+' '+c}
+function value(key,val,p){
+ if(val==null)return L('na');
+ if(moneyKeys.includes(key))return money(val,p);
+ if(key==='risk')return num(val)+' CNY';
+ if(key==='margin')return num(val)+' %';
+ return num(val)+(['travel','customs'].includes(key)?' '+L('days'):'');
+}
+function filters(){
+ const box=$('filters');const select=(key,items)=>'<label>'+L(key)+'<select id="f-'+key+'" data-filter="'+key+'">'+items.map(([v,t])=>OPT(v,t)).join('')+'</select></label>';
+ const input=(key,type)=>'<label>'+L(key)+'<input id="f-'+key+'" data-filter="'+key+'" type="'+type+'" '+(type==='date'?'min="'+FIRST+'" max="'+LAST+'"':'')+'></label>';
+ const pairs=keys=>keys.map(k=>[k,L(k)]),all=[['',L('all')]];
+ const months=Array.from({length:23},(_,i)=>iso(Date.UTC(2025,i,1)).slice(0,7)).reverse();
+ box.innerHTML=select('mode',pairs(['month','year','custom']))+(f.mode==='month'?select('month',months.map(m=>[m,m])):f.mode==='year'?select('year',[['2026','2026'],['2025','2025']]):input('start','date')+input('end','date'))+
+ select('make',all.concat([...new Set(cars.map(v=>v.make))].map(x=>[x,x])))+select('model',all.concat([...new Set(cars.filter(v=>!f.make||v.make===f.make).map(v=>v.model))].map(x=>[x,x])))+
+ select('status',all.concat(pairs(stages)))+select('country',all.concat(pairs(['KG','KZ'])))+input('q','search');
+ for(const control of box.querySelectorAll('[data-filter]'))control.value=f[control.dataset.filter];
+}
+function delta(key,now,old,p){
+ if(now==null||old==null)return L('na');
+ const d=now-old,sgn=d>0?'+':'';
+ const absolute=key==='margin'?sgn+num(d)+' '+tr('п.п.','百分点'):sgn+value(key,d,p);
+ return absolute+' · '+(old?((d>0?'+':'')+num(d/Math.abs(old)*100,1)+' %'):now?L('new'):'0 %');
+}
+function kpi(key,p,prev){
+ const current=stat(key,cars,p,f),old=stat(key,cars,prev,f);
+ return '<button class="kpi" data-metric="'+key+'"><small>'+L(balanceKeys.includes(key)?'snapshot':'flow')+'</small><span>'+L(key)+'</span><strong>'+value(key,current.v,p)+'</strong><small class="delta">'+delta(key,current.v,old.v,p)+'</small></button>';
+}
+function table(headers,rows){return '<div class="scroll"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function panel(title,body,id=''){return '<section class="panel" id="'+id+'"><h2>'+L(title)+'</h2>'+body+'</section>'}
+const vinBtn=v=>'<button data-vin="'+v.id+'">'+v.vin+'</button>';
+function scoped(p){return cars.filter(v=>state(v,p.end)&&inScope(v,f,p.end))}
+function registry(p){
+ const data=scoped(p);return panel('registry',(data.length?table(['VIN',L('name'),L('status'),L('etaDate'),L('ar')],data.map(v=>[vinBtn(v),v.make+' '+v.model,L(state(v,p.end)),v.eta,money(balances(v,p.end).ar,p)])):'<p>'+L('empty')+'</p>'),'registry');
+}
+function trend(p){
+ const buckets=new Map(),daily=days(p.start,p.end)<=35;
+ for(let start=p.start;start<=p.end;){const end=daily?start:monthEnd(start),stop=end<p.end?end:p.end;
+ const n=scoped(p).filter(v=>flows(v,'sell',{start,end:stop})).length;
+ // Five-day bands make individual monthly events readable on a phone.
+ const key=daily?plus(p.start,Math.floor(days(p.start,start)/5)*5):start.slice(0,7);
+ buckets.set(key,(buckets.get(key)||0)+n);start=plus(stop,1)}
+ const max=Math.max(1,...buckets.values());return panel('trend','<p class="minor">'+p.start+' — '+p.end+' · '+(daily?tr('интервалы по 5 дней','每5天'):L('month'))+' · '+L('units')+'</p><div class="bars">'+[...buckets].map(([k,n])=>'<div class="barrow"><small>'+k.slice(daily?5:0)+'</small><div class="track"><i class="bar" style="width:'+100*n/max+'%"></i></div><b>'+n+'</b></div>').join('')+'</div>');
+}
+function rank(p){
+ const groups=new Map();for(const v of stat('sell',cars,p,f).ids){const k=v.make+' '+v.model;const g=groups.get(k)||[];g.push(v.sale);groups.set(k,g)}
+ const brands=new Map();
+ for(const v of stat('sell',cars,p,f).ids){const a=brands.get(v.make)||[];a.push(v.sale);brands.set(v.make,a)}
+ const byBrand=table([L('make'),L('qty'),L('revenue'),L('avg')],[...brands].sort((a,b)=>b[1].length-a[1].length).map(([name,a])=>[name,a.length,money(sum(a),p),money(sum(a)/a.length,p)]));
+ return panel('rank',groups.size?byBrand+table([L('name'),L('qty'),L('revenue'),L('avg')],[...groups].sort((a,b)=>b[1].length-a[1].length||sum(b[1])-sum(a[1])).map(([name,s])=>[name,s.length,money(sum(s),p),money(sum(s)/s.length,p)])):L('nothing'));
+}
+function budget(p){
+ const cohort=cars.filter(v=>inScope(v,f,p.end));
+ const rows=['buy','arrive','road','sell','net'].map(k=>{
+ const planned=cohort.filter(v=>within(v.plan[k==='net'?'sell':k],p));
+ const goal=k==='net'?sum(planned.map(v=>v.plan.profit)):planned.length, actual=stat(k,cars,p,f).v;
+ return [L(k),value(k,goal,p),value(k,actual,p),delta(k,actual,goal,p)]});
+ return panel('budget',table([L('key'),L('plan'),L('actual'),L('diff')],rows));
+}
+
+function issues(p){
+ const bad=scoped(p).filter(v=>flows(v,'sell',p)&&v.sale!==v.book);
+ return panel('check',bad.length?table(['VIN',L('doc'),L('diff')],bad.map(v=>[vinBtn(v),'SELL-'+v.id+' / J-'+v.id,'<span class="alert">'+tr('Сверить','待核对')+' · '+money(v.sale-v.book,p)+'</span>'])):tr('Расхождений в проведённых продажах за период нет.','本期已过账销售无差异。'));
+}
+let marketSpec=0;
+function market(){
+ const s=specs[marketSpec],options=specs.map((r,i)=>OPT(i,r[0]+' '+r[1]+' · '+r[4]+' · '+r[2]+' · '+r[3])).join('');
+ const prices=[[18200,18600,19300],[1510000,1570000,1610000],[1630000,1690000,1720000]];
+ const sources=[['Mashina.kg','KG','USD',87.5],['Lalafo','KG','KGS',1],['Avito','RU','RUB',0.94]];
+ const rows=sources.map(([name,region,c,rate],i)=>{const a=marketSpec===3&&i===2?[]:prices[i].map(x=>Math.round(x*s[5]/112000));
+ return [name+' · '+region,a.length,a.length?num(sum(a)/a.length)+' '+c:L('na'),a.length?num(a[1])+' '+c:L('na'),a.length?money(rate*sum(a)/a.length,{end:LAST})+'<div class="track"><i class="bar" style="width:'+Math.min(100,100*rate*sum(a)/a.length/3200000)+'%"></i></div>':L('na')]});
+ return panel('market','<label>'+L('cohort')+'<select id="spec">'+options+'</select></label><p class="minor">'+L('marketnote')+'</p>'+table([L('marketplace'),'n',L('mean'),L('median'),$('currency').value],rows)+'<p class="minor">'+tr('Окно 01–30.11.2026. Курсы на 30.11: USD 87,5; RUB 0,94; CNY 12,3 KGS. MBANK Mashina учитывается вместе с Mashina.kg. Просмотры и лиды — нет данных.','窗口 11月1日至30日。11月30日演示汇率：USD 87.5、RUB 0.94、CNY 12.3 KGS。MBANK Mashina 与 Mashina.kg 合并去重。浏览量和线索暂无数据。')+'</p>','market');
+}
+function selected(p){const active=[f.make,f.model,f.status&&L(f.status),f.country&&L(f.country),f.q].filter(Boolean);return L('periodText')+' '+p.start+' — '+p.end+' · '+(active.join(' / ')||L('allCo'))}
+function render(){
+ const p=period();const valid=p.start&&p.end&&p.start>=FIRST&&p.end<=LAST&&p.end>=p.start;
+ $('periodLabel').textContent=valid?selected(p):'';
+ if(!valid){$('result').textContent=tr('Проверьте даты. Доступно 01.01.2025–30.11.2026.','请检查日期。可用期间：2025-01-01 至 2026-11-30。');return}
+ const prev=comparison(p,f.mode);
+ $('periodLabel').textContent+=' · '+L('prev')+' '+prev.start+' — '+prev.end;
+ const kpis=keys=>'<div class="grid">'+keys.map(k=>kpi(k,p,prev)).join('')+'</div>';
+ $('result').innerHTML='<section id="ops">'+kpis(topKeys)+'</section><div class="sectionhead" id="finance"><h2>'+L('finance')+'</h2><small>'+L('fx')+' · '+fx(p.end,$('currency').value).date+' · 1 '+$('currency').value+' = '+num(fx(p.end,$('currency').value).rate)+' KGS</small></div>'+kpis(financeKeys)+
+ '<div class="split">'+trend(p)+rank(p)+'</div><div class="split">'+budget(p)+panel('timing',kpis(['stock','eta','travel','customs']).replace('class="grid"','class="filters"')+'<p>'+L('turn')+' · '+(turnover(p,f)==null?L('na'):num(turnover(p,f))+' ×')+'</p><small>'+L('turnNote')+'</small>')+'</div>'+
+ registry(p)+issues(p)+market()+'<div class="actions"><button id="csv">CSV · '+L('registry')+'</button><button id="reportcsv">CSV · '+L('title')+'</button><button id="print">'+L('statement')+'</button></div>';
+ $('spec').value=marketSpec;
+ $('foot').textContent=L('demoDoc')+' · '+tr('Срез на 30.11.2026. Автообмен выключен.','截至 2026-11-30。自动交换已关闭。');
+}
+
+const formulas={
+ arrive:'Событие прибытия в пределах периода.|期间内入境事件。',clear:'Дата таможенного оформления входит в период.|期间内清关事件。',sell:'Дата завершённой передачи входит в период.|期间内已完成交付。',uncleared:'Последний этап на дату среза — прибытие.|期末已到达但未清关。',transit:'Последний этап на дату среза — отправка.|期末已发运且未到达。',show:'Доступные к продаже машины на конец периода. Бронь исключена.|期末可售车辆，不含预订。',stock:'Растаможены и ещё не проданы. Включает витрину и бронь.|已清关未售，含展车和预订。',revenue:'Сумма реализаций по датам передачи.|按交付日期汇总成交额。',gross:'Выручка минус полная себестоимость переданных VIN.|收入减已交付车辆成本。',net:'Валовая прибыль минус отнесённые на VIN расходы отдела продаж и налог.|毛利减分配到车辆的销售费用和税费。',margin:'Валовая прибыль / выручка × 100. В строках — вклад VIN в валовую прибыль.|毛利 / 销售收入 × 100。明细显示各车毛利。',avg:'Выручка / количество завершённых передач. В строках — суммы продаж.|销售收入 / 已交付数量。明细为成交额。',expenses:'Себестоимость продаж + расходы отдела продаж + начисленный налог.|已售车辆成本 + 销售费用 + 计提税费。',cash:'Начальная касса 200 000 KGS + движения наличных с начала учёта. Начальный остаток имеет уровень компании.|期初现金 200,000 KGS 加累计现金变动。期初余额属于公司层级。',bank:'Начальный банк 14 000 000 KGS + движения по счёту с начала учёта.|期初银行余额 14,000,000 KGS 加累计银行流水。',ar:'Передано клиентам минус фактические поступления на конец периода.|期末已交付金额减实际收款。',ap:'Начисленные обязательства минус фактические выплаты на конец периода.|期末已确认负债减已付金额。',risk:'Открытый долг поставщику в CNY. Рост курса на 1% увеличит стоимость покрытия открытого долга в сомах на 1%.|未付供应商人民币款。人民币升值1%时，按索姆折算的敞口成本增加1%。',in:'Фактические поступления по дате платежа.|按付款日汇总实际收款。',out:'Фактические выплаты по дате платежа.|按付款日汇总实际付款。',forecast:'Остаток банка и кассы + погашение уже признанной дебиторки − погашение открытых обязательств ближайших 14 дней. Неподтверждённые продажи в прогноз не входят.|现金及银行余额，加未来14天已确认应收回款，减到期应付。预测不计未确认销售。',eta:'Машины в пути с ожидаемой датой прибытия раньше конца периода.|期末在途且已超过预计到达日。',travel:'Среднее число дней от отправки до прибытия для прибывших за период.|期间入境车辆自发运至到达的平均天数。',customs:'Среднее число дней от прибытия до оформления для растаможенных за период.|期间清关车辆自入境至清关的平均天数。'};
+function openDetail(content){
+ $('detail').innerHTML=content;
+ if(!$('drawer').open)$('drawer').showModal();
+ $('drawer').scrollTop=0;
+}
+function metricDetail(key){
+ const p=period(),x=stat(key,cars,p,f),reason=(formulas[key]||'').split('|')[zh()?1:0]||'';
+ let extra='';
+ if(key==='expenses')extra=table([L('key'),L('amount')],['cogs','overhead','tax'].map(k=>[L(k),money(stat(k,cars,p,f).v,p)]));
+ if(key==='risk')extra='<p>+1 % CNY · '+money(x.v*fx(p.end,'CNY').rate*.01,p)+'</p>';
+ if(key==='forecast'&&!hasFilter(f))extra='<p>'+L('cash')+' + '+L('bank')+' = '+money(stat('cash',cars,p,f).v+stat('bank',cars,p,f).v,p)+' · '+tr('горизонт до ','预测至 ')+plus(p.end,14)+'</p>';
+ const rowKey=key==='avg'?'revenue':key==='margin'?'gross':key;
+ const note=x.v==null&&['bank','cash','forecast'].includes(key)?'<p>'+tr('Начальные остатки заданы для компании. Для полного остатка снимите фильтры VIN. Ниже показаны движения выбранных VIN.','期初余额仅按公司记录。清除车辆筛选可查看完整余额。以下为所选车辆流水。')+'</p>':'';
+ openDetail('<h2>'+L(key)+'</h2><b>'+value(key,x.v,p)+'</b><p>'+reason+'</p><p class="minor">'+esc(selected(p))+' · '+L('demoDoc')+'</p>'+extra+note+(x.ids.length?table(['VIN',L('name'),L('amount')],x.ids.map((v,i)=>[vinBtn(v),v.make+' '+v.model,value(rowKey,x.entries[i],p)])):L('empty')));
+}
+function vinDetail(id){
+ const v=cars.find(c=>c.id===id),p=period(),st=state(v,p.end),sold=st==='sell',costs=v.costs.filter(c=>c.date<=p.end),b=balances(v,p.end),paid=sold?v.sale-b.ar:0;
+ const dept=s=>['buy','export'].includes(s)?tr('Закупки','采购'):['road','arrive'].includes(s)?L('trip'):s==='clear'?tr('Брокер','报关员'):L('overhead');
+ const rows=v.events.filter(e=>e.date<=p.end).map(e=>[L(e.stage),e.date,e.doc,dept(e.stage)]);
+ const costRows=costs.map(c=>[L(c.type),num(c.value)+' '+c.ccy,fx(c.date,c.ccy).date+' · '+num(fx(c.date,c.ccy).rate),money(c.kgs,p)]);
+ const movements=v.cash.filter(c=>c.date<=p.end);
+ openDetail('<h2>'+v.make+' '+v.model+'</h2><p>'+v.vin+' · '+v.year+' · '+v.generation+' · '+v.trim+' · '+num(v.km)+' '+tr('км','公里')+'</p><p>'+L('origin')+' CN → '+L(v.country)+' · '+v.supplier+'</p><p>'+L('etaDate')+' '+v.eta+' · '+L('status')+' · '+L(st)+'</p><h3>'+L('trip')+'</h3>'+table([L('stage'),L('date'),L('doc'),L('account')],rows)+'<h3>'+L('cost')+' · '+money(sum(costs.map(c=>c.kgs)),p)+'</h3>'+table([L('key'),L('amount'),L('fx'),$('currency').value],costRows)+
+ '<h3>'+L('cashStatus')+'</h3><p>'+tr('Оплачено','实收')+' '+money(paid,p)+' · '+L('ar')+' '+money(b.ar,p)+' · '+L('ap')+' '+money(b.ap,p)+'</p>'+
+ (sold?table([L('sale'),L('gross'),L('net'),L('margin'),tr('Чистая маржа','净利率')],[[money(v.sale,p),money(v.sale-v.cost,p),money(v.sale-v.cost-v.oper-v.tax,p),num(100*(v.sale-v.cost)/v.sale)+' %',num(100*(v.sale-v.cost-v.oper-v.tax)/v.sale)+' %']]):'<p>'+L('sale')+' · '+L('na')+'</p>')+
+ '<h3>'+L('check')+'</h3><p>'+tr('Договор','合同')+' C-'+v.id+' · '+tr('Поставка','供应')+' BUY-'+v.id+(sold?' · SELL-'+v.id+' · J-'+v.id+' '+money(v.book,p)+' · '+(v.book===v.sale?tr('Сверено','已核对'):tr('Сверить','待核对')+' '+money(v.sale-v.book,p)):'')+'</p>'+
+ (sold?'<p>'+tr('Срок окончательной оплаты','尾款到期日')+' '+plus(v.dates.sell,10)+'</p>':'')+
+ '<p>'+L('customsDoc')+' · '+(v.dates.clear<=p.end?'CLEAR-'+v.id:tr('Ожидается','待提供'))+'</p>'+
+ table([L('date'),L('doc'),L('key'),L('amount')],movements.map(c=>[c.date,c.doc,L(c.kind),money(c.amount,p)]))+'<small>'+L('demoDoc')+'</small>');
+}
+function csvRows(kind){
+ const p=period(),c=$('currency').value;
+ if(kind==='csv')return [['VIN',L('make'),L('model'),L('status'),L('end'),L('cost')+' '+c,L('revenue')+' '+c,L('fx')],...scoped(p).map(v=>[v.vin,v.make,v.model,L(state(v,p.end)),p.end,(sum(v.costs.filter(x=>x.date<=p.end).map(x=>x.kgs))/fx(p.end,c).rate).toFixed(2),state(v,p.end)==='sell'?(v.sale/fx(p.end,c).rate).toFixed(2):'',fx(p.end,c).date])];
+ const prev=comparison(p,f.mode);
+ return [[L('periodText'),selected(p)],[L('prev'),prev.start+' / '+prev.end],[L('fx'),fx(p.end,c).date,c,fx(p.end,c).rate],[L('key'),L('actual'),L('prev'),L('diff')],...[...topKeys,...financeKeys,'stock','eta','travel','customs'].map(k=>{const a=stat(k,cars,p,f).v,b=stat(k,cars,prev,f).v;return [L(k),value(k,a,p),value(k,b,p),delta(k,a,b,p)]})];
+}
+function download(kind){
+ const line=xs=>xs.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csvRows(kind).map(line).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='import-'+kind+'-'+period().end+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function refresh(){
+ document.documentElement.lang=zh()?'zh-CN':'ru';document.querySelectorAll('[data-t]').forEach(n=>n.textContent=L(n.dataset.t));
+ $('theme').textContent=L(document.documentElement.classList.contains('dark')?'themeLight':'themeDark');$('close').textContent=L('close');
+ filters();render();
+}
+$('filters').addEventListener('change',e=>{const k=e.target.dataset.filter;if(!k)return;f[k]=e.target.value;if(k==='make')f.model='';if(k==='mode'||k==='make')filters();render()});
+$('filters').addEventListener('input',e=>{if(e.target.dataset.filter==='q'){f.q=e.target.value;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.metric)metricDetail(b.dataset.metric);if(b.dataset.vin)vinDetail(b.dataset.vin);if(['csv','reportcsv'].includes(b.id))download(b.id);if(b.id==='print')window.print()});
+$('result').onchange=e=>{if(e.target.id==='spec'){marketSpec=+e.target.value;render();$('spec').focus()}};
+$('close').onclick=()=>$('drawer').close();
+function savePrefs(){try{localStorage.setItem('import-monitor-prefs',JSON.stringify([$('lang').value,$('currency').value,document.documentElement.classList.contains('dark')]))}catch{}}
+try{const saved=JSON.parse(localStorage.getItem('import-monitor-prefs'));if(saved){if(['ru','zh'].includes(saved[0]))$('lang').value=saved[0];if(['KGS','USD','CNY'].includes(saved[1]))$('currency').value=saved[1];document.documentElement.classList.toggle('dark',saved[2]===true)}}catch{}
+$('theme').onclick=()=>{document.documentElement.classList.toggle('dark');savePrefs();refresh()};
+$('lang').onchange=$('currency').onchange=()=>{savePrefs();refresh()};refresh();
+</script></body></html>
